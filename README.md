@@ -1,14 +1,14 @@
-# Explainable Multimodal Focal Seizure Detection on SeizeIT2
+# Multimodal Seizure Detection from Wearable Biosignals Using Early Fusion, Deep Learning and XAI
 
-Code accompanying the MS thesis **"Multimodal Seizure Detection from Wearable EEG, ECG and EMG with Explainable AI"** by Maimoona Khilji.
+Code accompanying the MS thesis by **Maimoona Khilji** (Institute of Management Sciences, Peshawar).
 
-This repository contains the full pipeline used in the thesis: preprocessing, window extraction, handcrafted feature engineering, early/late fusion, class-imbalance handling, a CatBoost-based ML branch (M1), a 1D CNN with cross-modal attention (M2), a weighted ensemble (M3), and three explainability analyses (SHAP, Grad-CAM, attention weights).
+This repository contains the full pipeline used in the thesis: preprocessing, aligned window extraction, handcrafted feature engineering, early and late fusion, class-imbalance handling, a CatBoost-based ML branch (M1), a 1D CNN with cross-modal attention (M2), a weighted ensemble (M3), and three explainability analyses (SHAP, Grad-CAM, attention weights). It is evaluated on the open **SeizeIT2** wearable dataset for focal epilepsy.
 
 ---
 
 ## Overview
 
-Focal epilepsy is the hardest seizure type to detect from wearables. EEG-only systems miss the peripheral signals that accompany seizures, such as ictal tachycardia. This work asks whether combining behind-the-ear **EEG**, **ECG** and **EMG** helps, and whether the resulting models learn physiologically meaningful patterns.
+Focal epilepsy is the hardest seizure type to detect from wearables. EEG-only systems ignore the peripheral signals that accompany seizures, such as ictal tachycardia. This work asks whether combining behind-the-ear **EEG**, **ECG** and **EMG** helps, and whether the resulting models learn physiologically meaningful patterns.
 
 **Research questions**
 
@@ -46,15 +46,15 @@ Evaluated on the SeizeIT2 subject-independent validation split (29 patients, 107
 | **M2**: CNN + cross-modal attention | EEG, ECG, EMG | 0.8725 | 0.7060 | 6.4 | 0.180 |
 | **M3**: ensemble (0.75 M1 + 0.25 M2) | EEG, ECG, EMG | **0.9043** | **0.7928** | 10.7 | 0.442 |
 
-AUROC is threshold-independent and is the primary metric. Sensitivity and FAR describe a single operating point, so low sensitivity values should be read in that context (see the thesis, Section 4.1).
+AUROC is threshold-independent and is the primary metric. Sensitivity and FAR describe a single operating point, so low sensitivity values should be read in that context (thesis, Section 4.1). The values above are saved in `results/final_results.csv`.
 
 ### Key findings
 
-- **Multimodal > EEG-only.** AUROC rises from 0.8708 (EEG) to 0.9043 (M3). Bootstrap 95% CIs (2,000 resamples) exclude zero for each step.
+- **Multimodal > EEG-only.** AUROC rises from 0.8708 (EEG) to 0.9043 (M3). The thesis reports bootstrap 95% CIs for each step that exclude zero (Section 4.2.2).
 - **Early fusion > late fusion.** 0.8937 vs 0.8790 AUROC, with sensitivity rising from 0.319 to 0.524.
-- **ECG matters, EMG barely does.** Dropping EMG costs 0.0045 AUROC; dropping ECG costs 0.0154.
-- **Three XAI methods agree.** ECG mean R-R interval (a proxy for ictal tachycardia) is the top SHAP feature. Modality-level SHAP importance is EEG 66.3%, ECG 32.6%, EMG 1.1%. Attention shifts toward ECG (0.400 -> 0.440) and away from EMG during seizure windows, and Grad-CAM peaks at R-peaks in ECG and is flat for EMG.
-- **Models are real-time capable.** CatBoost inference is about 0.09 ms per 2 s window on an Apple M3 Pro.
+- **ECG matters, EMG barely does.** In the ablation, dropping EMG costs 0.0045 AUROC; dropping ECG costs 0.0154.
+- **Three XAI methods agree.** The mean R-R interval of the ECG (a proxy for ictal tachycardia) is the top SHAP feature. Modality-level SHAP importance is EEG 66.3%, ECG 32.6%, EMG 1.1%. Attention shifts toward ECG (0.400 -> 0.440) and away from EMG during seizure windows, and Grad-CAM peaks at R-peaks in ECG and is flat for EMG.
+- **Tree models are real-time capable.** CatBoost inference takes about 0.09 ms per 2 s window on an Apple M3 Pro. CatBoost and XGBoost are statistically equivalent in AUROC (paired bootstrap, 2,000 resamples), and both outperform LightGBM and Random Forest.
 
 ## Repository structure
 
@@ -64,12 +64,22 @@ AUROC is threshold-independent and is the primary metric. Sensitivity and FAR de
 ├── requirements.txt
 ├── .gitignore
 ├── notebooks/
-│   └── seizeit2_multimodal_pipeline.ipynb   # full pipeline (sections 1-12 + supplementary A-C)
+│   ├── 01_main_pipeline.ipynb               # Sections 1-12: M1, M2, M3, baselines, XAI, final results
+│   └── 02_supplementary_experiments.ipynb   # Sections A-D: ablation, window size, model comparison, profiling
 ├── figures/                                  # plots used in the thesis
-└── results/                                  # CSV outputs (ablation, model comparison, bootstrap CIs)
+└── results/                                  # CSV outputs
+    ├── final_results.csv                     # main results table
+    ├── modality_ablation.csv
+    ├── window_size_experiment.csv
+    ├── model_family_comparison.csv
+    ├── model_comparison_bootstrap_ci.csv
+    ├── compute_profile.csv
+    └── shap_importance.csv
 ```
 
-### Notebook sections
+### Notebook contents
+
+**`01_main_pipeline.ipynb`**
 
 | Section | Content |
 |---|---|
@@ -82,29 +92,35 @@ AUROC is threshold-independent and is the primary metric. Sensitivity and FAR de
 | 8 / 8B | M3 ensemble; EEG-only, late-fusion and C3 baselines |
 | 9-11 | XAI: SHAP, Grad-CAM, attention weights |
 | 12 | Final results table and thesis plots |
-| A | Modality ablation |
+
+**`02_supplementary_experiments.ipynb`**
+
+| Section | Content |
+|---|---|
+| A | Modality ablation (all 7 subsets of EEG / ECG / EMG) |
 | B | Window-size experiment (2 / 5 / 10 s) |
-| C | CatBoost vs XGBoost vs LightGBM vs Random Forest, bootstrap CIs, compute profiling |
+| C | CatBoost vs XGBoost vs LightGBM vs Random Forest, with paired-bootstrap CIs |
+| D | Compute and deployment profiling (latency, model size) |
 
 ## Getting started
 
 ### 1. Environment
 
-Tested with Python 3.13.
+Requires **Python 3.10-3.12** (the pinned NumPy 1.26.4 has no wheels for Python 3.13).
 
 ```bash
 git clone https://github.com/MaimoonaKhilji/Multimodal-Seizure-Detection-from-Wearable-Biosignals-Using-Early-Fusion-Deep-Learning-and-XAI.git
 cd Multimodal-Seizure-Detection-from-Wearable-Biosignals-Using-Early-Fusion-Deep-Learning-and-XAI
 python -m venv .venv
-source .venv/bin/activate       
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Main dependencies: MNE-Python 1.11, scikit-learn 1.7, imbalanced-learn 0.14, CatBoost 1.2, SHAP, PyTorch 2.11, NumPy, pandas, SciPy, matplotlib, joblib. Section C additionally needs `xgboost` and `lightgbm`.
+Pinned versions: NumPy 1.26.4, pandas 2.3.3, SciPy 1.15.3, matplotlib 3.10.8, MNE-Python 1.11.0, scikit-learn 1.7.2, imbalanced-learn 0.14.1, CatBoost 1.2.10, SHAP 0.49.1, PyTorch 2.11.0. `xgboost` and `lightgbm` are only needed for Section C and are unpinned.
 
 ### 2. Data
 
-The dataset is **not** included. Download SeizeIT2 from OpenNeuro (BIDS format) and note the folder path.
+The dataset is **not** included. Download SeizeIT2 from OpenNeuro (BIDS format).
 
 > Bhagubai et al., *SeizeIT2: Wearable dataset of patients with focal epilepsy*, Scientific Data 12(1):1228, 2025.
 
@@ -122,25 +138,29 @@ seizeit2_data/
 
 The standard split is used: **train** = sub-001 to sub-096, **validation** = sub-097 to sub-125 (sub-097 has no ECG and is excluded where ECG is required).
 
-### 3. Point the notebook at your data
+### 3. Point the code at your data
 
-In Section 1, set the dataset path:
+Either place the dataset in `./seizeit2_data`, or set an environment variable before starting Jupyter:
 
-```python
-DATASET_ROOT = Path("/path/to/seizeit2_data")
+```bash
+export SEIZEIT2_ROOT=/path/to/seizeit2_data      # Windows (PowerShell): $env:SEIZEIT2_ROOT="C:\path\to\seizeit2_data"
+jupyter lab
 ```
 
 ### 4. Run
 
-Open `notebooks/seizeit2_multimodal_pipeline.ipynb` and run the cells in order. Feature matrices, windows and probability scores are cached to `./cache` (parquet / numpy), and results go to `./outputs/final`, so reruns skip the expensive steps.
+1. Run `notebooks/01_main_pipeline.ipynb` top to bottom. It builds the windows, features and trained models and caches them in `./cache` (parquet / numpy / pickle). Figures and CSVs are written to `./outputs/final`.
+2. Run `notebooks/02_supplementary_experiments.ipynb`. Its setup cells repeat Sections 1-7 of the main notebook, so with a populated cache they only reload data and models (SMOTETomek is recomputed).
 
-**Note on compute:** the full dataset is about 11,000 hours of recordings, so window extraction and feature extraction are long-running and memory-heavy. The thesis experiments were run on an Apple M3 Pro (MPS backend); the code also selects CUDA or CPU automatically.
+Copy the figures and CSVs you want to keep from `outputs/final` into `figures/` and `results/`; `outputs/` and `cache/` are git-ignored.
+
+**Note on compute:** the full dataset is about 11,000 hours of recordings, so window and feature extraction are long-running and memory-heavy. The thesis experiments were run on an Apple M3 Pro (MPS backend); the code also selects CUDA or CPU automatically. Because trained models are loaded from cache on later runs, the `train_time_s` columns in some CSVs are blank unless the corresponding cached model is deleted and retrained.
 
 ## Reproducibility
 
 - All random operations use seed **42**.
 - The train/validation split is subject-independent (no patient appears in both).
-- Scaler, imputation medians and SMOTETomek are fitted on training data only; the validation set is never resampled.
+- The scaler and imputation medians are fitted on training data only, and the validation set is never resampled.
 - Operating thresholds are selected by sweeping 500 thresholds in [0.01, 0.99] under FAR <= 11/hour.
 
 Small numerical differences are expected across hardware, library versions and backends (e.g. MPS vs CUDA).
@@ -148,9 +168,11 @@ Small numerical differences are expected across hardware, library versions and b
 ## Limitations
 
 - Sensitivity at the FAR <= 11/hour operating point is moderate (M3: 0.442), and 10-11 false alarms per hour is too high for clinical deployment.
-- Results are on a single validation split of SeizeIT2, with focal seizures that are mostly non-motor. They may not transfer to generalized or motor seizure types.
+- The decision thresholds, smoothing kernel size, blend weights and CatBoost early stopping were all selected using the same validation split that is used for reporting, and no separate held-out test set was used. The reported numbers may therefore be optimistic, and the bootstrap CIs describe sampling variability only, not generalisation uncertainty.
+- Results are on a single split of SeizeIT2, with focal seizures that are mostly non-motor. They may not transfer to generalised or motor seizure types.
 - Window-level metrics are reported. Event-level evaluation is not covered.
 - The movement (accelerometer/gyroscope) modality was not used because of inconsistent channel counts across subjects.
+- The oversampling-method comparison reported in the thesis (Table 4.2) is not included in this repository.
 - M2 inference was not profiled on target edge hardware.
 
 ## Citation
@@ -160,13 +182,13 @@ If you use this code, please cite the thesis:
 ```bibtex
 @mastersthesis{khilji2026multimodal,
   author = {Khilji, Maimoona},
-  title  = {Multimodal Seizure Detection from Wearable EEG, ECG and EMG with Explainable AI},
+  title  = {Multimodal Seizure Detection from Wearable Biosignals Using Early Fusion, Deep Learning and XAI},
   school = {Institute of Management Sciences, Peshawar},
   year   = {2026}
 }
 ```
 
-and the dataset paper (Bhagubai et al., 2025) listed above.
+and the SeizeIT2 dataset paper (Bhagubai et al., 2025) listed above.
 
 ## License
 
