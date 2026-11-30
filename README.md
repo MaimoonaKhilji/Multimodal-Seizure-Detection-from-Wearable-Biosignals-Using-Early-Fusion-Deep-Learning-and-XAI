@@ -1,4 +1,4 @@
-# Multimodal Seizure Detection from Wearable Biosignals Using Early Fusion, Deep Learning and XAI
+# Multimodal Seizure Detection from Wearable Biosignals Using Early Fusion, Deep Learning, and Explainable AI on the SeizeIT2 Dataset
 
 Code accompanying the MS thesis by **Maimoona Khilji** (Institute of Management Sciences, Peshawar).
 
