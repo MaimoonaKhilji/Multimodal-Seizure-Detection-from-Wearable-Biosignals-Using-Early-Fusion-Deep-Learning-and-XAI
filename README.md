@@ -106,7 +106,7 @@ AUROC is threshold-independent and is the primary metric. Sensitivity and FAR de
 
 ### 1. Environment
 
-Requires **Python 3.10-3.12** (the pinned NumPy 1.26.4 has no wheels for Python 3.13).
+Requires **Python 3.13.5**.
 
 ```bash
 git clone https://github.com/MaimoonaKhilji/Multimodal-Seizure-Detection-from-Wearable-Biosignals-Using-Early-Fusion-Deep-Learning-and-XAI.git
@@ -121,7 +121,7 @@ Pinned versions: NumPy 1.26.4, pandas 2.3.3, SciPy 1.15.3, matplotlib 3.10.8, MN
 ### 2. Data
 
 The dataset is **not** included. Download SeizeIT2 from OpenNeuro (BIDS format).
-
+https://openneuro.org/datasets/ds005873/versions/1.1.0
 > Bhagubai et al., *SeizeIT2: Wearable dataset of patients with focal epilepsy*, Scientific Data 12(1):1228, 2025.
 
 Expected layout:
@@ -182,7 +182,7 @@ If you use this code, please cite the thesis:
 ```bibtex
 @mastersthesis{khilji2026multimodal,
   author = {Khilji, Maimoona},
-  title  = {Multimodal Seizure Detection from Wearable Biosignals Using Early Fusion, Deep Learning and XAI},
+  title  = {Multimodal Seizure Detection from Wearable Biosignals Using Early Fusion, Deep Learning, and Explainable AI on the SeizeIT2 Dataset},
   school = {Institute of Management Sciences, Peshawar},
   year   = {2026}
 }
