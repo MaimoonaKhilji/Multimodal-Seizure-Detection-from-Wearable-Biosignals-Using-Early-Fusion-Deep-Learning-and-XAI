@@ -62,7 +62,6 @@ AUROC is threshold-independent and is the primary metric. Sensitivity and FAR de
 .
 ├── README.md
 ├── requirements.txt
-├── LICENSE
 ├── .gitignore
 ├── notebooks/
 │   └── seizeit2_multimodal_pipeline.ipynb   # full pipeline (sections 1-12 + supplementary A-C)
