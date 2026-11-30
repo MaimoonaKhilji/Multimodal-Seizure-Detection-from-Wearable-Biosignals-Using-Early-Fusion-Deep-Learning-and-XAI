@@ -1,0 +1,42 @@
+# --- Data (never commit; download from OpenNeuro) ---
+seizeit2_data/
+*.edf
+*.bdf
+*.fif
+*.tsv.gz
+
+# --- Pipeline caches and generated outputs ---
+# Copy the plots/CSVs you want to share into figures/ and results/ instead.
+cache/
+outputs/
+*.parquet
+*.npy
+*.npz
+*.joblib
+*.pkl
+
+# --- Trained model checkpoints ---
+*.pt
+*.pth
+*.cbm
+*.ckpt
+catboost_info/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.python-version
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,31 @@
+# Core numerical / data stack
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.15.3
+matplotlib==3.10.8
+joblib==1.5.3
+psutil==7.2.2
+tqdm==4.67.3
+
+# Signal processing
+mne==1.11.0
+
+# Machine learning
+scikit-learn==1.7.2
+imbalanced-learn==0.14.1
+catboost==1.2.10
+
+# Explainability
+shap==0.49.1
+
+# Deep learning
+torch==2.11.0
+
+# Notebook runtime
+jupyter
+ipykernel
+
+# Optional: only needed for Section C (model-family comparison).
+# Versions were not recorded in the notebook, so they are left unpinned.
+xgboost
+lightgbm
