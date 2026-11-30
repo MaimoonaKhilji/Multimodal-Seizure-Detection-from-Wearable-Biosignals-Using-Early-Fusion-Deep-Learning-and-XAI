@@ -171,7 +171,7 @@ and the dataset paper (Bhagubai et al., 2025) listed above.
 
 ## License
 
-Released under the MIT License (see `LICENSE`). The SeizeIT2 dataset has its own license and terms of use on OpenNeuro.
+No license is currently specified; all rights reserved by the author. The code is shared for thesis review and reference. The SeizeIT2 dataset has its own license and terms of use on OpenNeuro.
 
 ## Contact
 
