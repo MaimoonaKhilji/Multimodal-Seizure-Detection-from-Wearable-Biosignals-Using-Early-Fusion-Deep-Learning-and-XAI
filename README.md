@@ -94,10 +94,10 @@ AUROC is threshold-independent and is the primary metric. Sensitivity and FAR de
 Tested with Python 3.13.
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/MaimoonaKhilji/Multimodal-Seizure-Detection-from-Wearable-Biosignals-Using-Early-Fusion-Deep-Learning-and-XAI.git
+cd Multimodal-Seizure-Detection-from-Wearable-Biosignals-Using-Early-Fusion-Deep-Learning-and-XAI
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate       
 pip install -r requirements.txt
 ```
 
@@ -162,7 +162,7 @@ If you use this code, please cite the thesis:
 @mastersthesis{khilji2026multimodal,
   author = {Khilji, Maimoona},
   title  = {Multimodal Seizure Detection from Wearable EEG, ECG and EMG with Explainable AI},
-  school = {<Your University>},
+  school = {Institute of Management Sciences, Peshawar},
   year   = {2026}
 }
 ```
@@ -175,4 +175,4 @@ Released under the MIT License (see `LICENSE`). The SeizeIT2 dataset has its own
 
 ## Contact
 
-Maimoona Khilji, `<your-email>`
+Maimoona Khilji, maimoon.khilji@gmail.com
