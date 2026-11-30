@@ -26,6 +26,5 @@ jupyter
 ipykernel
 
 # Optional: only needed for Section C (model-family comparison).
-# Versions were not recorded in the notebook, so they are left unpinned.
 xgboost
 lightgbm
